@@ -1,4 +1,4 @@
-Akashtar 1.4.0 — third-party notices
+Akashtar: third-party notices
 
 Akashtar includes the following software and data. The symbol fonts (assets/fonts) are subsets of Noto Sans Symbols and Noto Sans Symbols 2 (SIL Open Font License 1.1); the place list (assets/data/cities.txt) is GeoNames data via all-the-cities; star names and constellation lines come from d3-celestial. Each keeps its own licence, reproduced or named below.
 
@@ -13,6 +13,10 @@ DATA AND IMAGES
 - Nakshatra goddesses: after the Tibetan woodblock Vaidurya dkar po (published 1835), public domain.
 - Constellation figures: Johan Meuris, from Stellarium's Modern sky culture (https://stellarium.org), Free Art License 1.3 (https://artlibre.org/licence/lal/en/). The plates are enlarged and sharpened copies; they stay under the same licence and may be copied, shared and changed under its terms.
 - Constellation boundaries: International Astronomical Union (E. Delporte, 1930), as listed in Stellarium's Modern sky culture (CC BY-SA 4.0). Anchor star positions: Hipparcos, via d3-celestial (BSD 3-Clause).
+
+- Famous charts: 222 from Astro-Databank (Rodden AA and A). 941 from birth registers collected by Michel and Françoise Gauquelin, Arno Müller, Suitbert Ertel, the CFEPP, the Comité Para and CSICOP, taken from the Open Gauquelin Database by Thierry Graff (https://opengauquelin.org), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Names from Wikidata (CC0). The data file (famous-og.js) stays under CC BY-SA 4.0.
+- World map outlines: Natural Earth (public domain, https://www.naturalearthdata.com).
+- Chiron: positions worked out from the NIMA v18 orbit (Observatoire de Paris, Lucky Star project), integrated with JPL DE440.
 
 SOFTWARE
 
@@ -749,4 +753,24 @@ Electron (MIT) and Chromium (BSD-style, with many components); their full notice
 
 Natural Earth (naturalearthdata.com), 1:50m land and country boundaries, public domain, as packaged by world-atlas
 (Mike Bostock, ISC licence). Used for the astrocartography map.
-- Famous charts: 222 from Astro-Databank (Rodden AA and A). 941 from birth registers collected by Michel and Françoise Gauquelin, Arno Müller and the CFEPP, taken from the Open Gauquelin Database by Thierry Graff, opengauquelin.org (CC BY-SA 4.0; the data file src/astro/famous-og.js is shared under the same licence). Names from Wikidata (CC0).
+
+================ qrcode-generator 2.0.4 — MIT ================
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

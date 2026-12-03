@@ -1,20 +1,32 @@
-# Akashtar licence terms
+Akashtar license terms
 
-Version 1, 25 November 2026. Akashtar is sold by [your name], trading as Akashtar, [address], KvK [number] ("we").
+Version 2.1, 3 December 2026. Akashtar is sold through Freemius, Inc., the reseller and merchant of record for
+every purchase. Freemius takes the payment, sends the invoice and handles VAT and sales tax, and the Freemius
+terms are shown at checkout. Support: support@akashtar.app.
 
-1. **Licence.** A licence key lets one person use Akashtar at the tier bought (Basic, Practitioner or Complete) on up to three
-   computers they own. It does not transfer the program or its copyright to you.
-2. **Trial.** A new installation runs every feature for 14 days. After that, the tabs of the tiers not bought lock. Your charts,
-   notes, exports and backups stay open and yours, with or without a licence.
-3. **Updates.** A licence includes every update of the major version bought (1.x). A later major version is a paid upgrade at a
-   reduced price. A founder licence includes every later version.
-4. **Upgrades.** Moving to a higher tier costs the difference between the two prices at the time of the upgrade.
-5. **Not allowed.** Sharing or publishing a licence key, removing the licence check, reselling or renting Akashtar, or copying its
-   texts, tables or artwork into another product.
-6. **Your data.** Charts stay on your computer. See the privacy note.
-7. **Readings.** Akashtar computes positions and applies astrological rules from the sources it names. What you read from them,
-   and any decision you take on them, is yours.
-8. **Warranty and liability.** Akashtar is provided as it is. Within the limits of Dutch law, our liability is limited to the
-   price paid for the licence. Nothing here limits your rights as a consumer under EU law.
-9. **Refunds.** See the refund policy.
-10. **Law.** Dutch law applies. A consumer keeps the protection of the law of the country where they live.
+1. License. A license key lets one person use Akashtar at the tier bought (Seeker, Practitioner or Astrologer)
+   on up to three computers they own. It does not transfer the program or the copyright to you.
+
+2. Without a license. For 7 days after the first start every tool is open. After that an installation without
+   a license key opens the 3D sky, the chart wheel and your saved charts; the tools of each plan open with a
+   license for it. Your charts, notes, exports and backups stay open and yours, licensed or not.
+
+3. Updates. A license includes every update, free.
+
+4. Upgrades. Moving to a higher tier costs the difference between the two prices at the time of the upgrade.
+
+5. Not allowed. Sharing or publishing a license key, removing the license check, reselling or renting
+   Akashtar, or copying the texts, tables or artwork of Akashtar into another product. Parts made by others
+   (listed in the notices inside the program) stay under their own licenses, and this ban does not touch them.
+
+6. Your data. Charts stay on your computer. See the privacy note (akashtar.app/privacy).
+
+7. Readings. Akashtar computes positions and applies astrological rules from the sources it names. What you
+   read from them, and any decision you take on them, is yours.
+
+8. Warranty and liability. Akashtar is provided as it is. Within the limits of Dutch law, liability is limited
+   to the price paid for the license. Nothing here limits your rights as a consumer under EU law.
+
+9. Refunds. See the refund policy (akashtar.app/refunds).
+
+10. Law. Dutch law applies. A consumer keeps the protection of the law of the country where they live.
