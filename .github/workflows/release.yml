@@ -1,0 +1,70 @@
+# Builds the Windows installer and the Mac apps and publishes them as a release here, tagged with the version in
+# app/package.json. It runs when that file changes on main (a new version) or when this file changes.
+# The app files and the artwork are kept locked in app.enc; tools/unlock.mjs opens them with the APP_KEY secret.
+# Installed copies read their updates from these releases. Neither build is signed yet: Windows shows SmartScreen
+# ("More info", "Run anyway"), a Mac asks for "Open Anyway" once.
+name: release
+on:
+  push: { branches: [main], paths: ['app/package.json', '.github/workflows/release.yml'] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: release, cancel-in-progress: true }
+jobs:
+  # the release is made first, as a draft: both builds then add their files to it
+  prepare:
+    runs-on: ubuntu-latest
+    outputs: { tag: "${{ steps.v.outputs.tag }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: app/package.json, sparse-checkout-cone-mode: false }
+      - id: v
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(node -p "require('./app/package.json').version")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          # a release left by an earlier run is taken away with its tag: every run builds both systems afresh
+          gh release delete "v$V" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --draft --target main --title "Akashtar $V" --notes "Windows: Akashtar-Setup.exe. Mac: Akashtar-mac-arm64.dmg for Apple silicon, Akashtar-mac-x64.dmg for Intel. Install help: https://akashtar.app/install"
+  build:
+    needs: prepare
+    # side by side: each build adds its own files to the release, and the Windows build makes the release public,
+    # so a slow Mac runner never holds the Windows installer back
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: unlock the app files and the artwork
+        shell: bash
+        env: { APP_KEY: "${{ secrets.APP_KEY }}" }
+        run: node tools/unlock.mjs
+      - name: join the planet data for dates before 1550
+        shell: bash
+        run: |
+          cat data/akashtar-eph-old.bin.part* > assets/akashtar-eph-old.bin
+          want=$(cat data/akashtar-eph-old.bin.md5)
+          if command -v md5sum >/dev/null; then got=$(md5sum assets/akashtar-eph-old.bin | cut -c1-32); else got=$(md5 -q assets/akashtar-eph-old.bin); fi
+          test "$want" = "$got"
+          rm -rf data
+      - name: the app's own packages
+        working-directory: app
+        run: npm install --omit=dev
+      - name: build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder@26 --publish never
+      - name: add the files to the release
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd dist-installers
+          ls -la
+          files=$(ls *.exe *.exe.blockmap *.dmg *.dmg.blockmap *.zip *.zip.blockmap latest*.yml 2>/dev/null || true)
+          test -n "$files"
+          gh release upload "${{ needs.prepare.outputs.tag }}" $files --repo "$GITHUB_REPOSITORY" --clobber
+      - name: make the release public
+        if: runner.os == 'Windows'
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release edit "${{ needs.prepare.outputs.tag }}" --repo "$GITHUB_REPOSITORY" --draft=false --latest

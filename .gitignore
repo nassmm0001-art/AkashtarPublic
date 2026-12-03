@@ -1,0 +1,12 @@
+node_modules/
+dist-installers/
+# kept only inside app.enc (tools/lock.mjs)
+app/Akashtar.html
+app/main.js
+app/preload.js
+app/icon.ico
+app/icon.png
+assets/*.webp
+assets/*.jpg
+assets/*.png
+app.tgz

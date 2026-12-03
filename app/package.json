@@ -1,0 +1,10 @@
+{
+  "name": "akashtar",
+  "productName": "Akashtar",
+  "version": "1.5.6",
+  "description": "Akashtar: the sky and the chart",
+  "main": "main.js",
+  "author": "Akashtar",
+  "license": "SEE LICENSE IN EULA.txt",
+  "dependencies": { "electron-updater": "^6.8.11" }
+}
