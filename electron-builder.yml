@@ -7,7 +7,8 @@ copyright: Copyright © 2026 Akashtar
 directories: { app: app, output: dist-installers, buildResources: build }
 files: ['**/*', '!**/*.map']
 extraResources:
-  - { from: assets, to: assets, filter: ['akashtar-eph.bin', 'akashtar-eph-old.bin', 'sign-*.jpg', 'nakc-*.webp'] }
+  # every plate the page reads by name: the twelve signs, the 27 nakshatras and the 85 constellation figures
+  - { from: assets, to: assets, filter: ['akashtar-eph.bin', 'akashtar-eph-old.bin', 'sign-*.jpg', 'nakc-*.webp', 'con-*.webp'] }
   - { from: legal, to: legal }
 asar: true
 electronVersion: 45.4.1
