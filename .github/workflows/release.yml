@@ -23,13 +23,12 @@ jobs:
           V=$(node -p "require('./app/package.json').version")
           echo "tag=v$V" >> "$GITHUB_OUTPUT"
           # a release left by an earlier run is taken away with its tag: every run builds both systems afresh
-          gh release delete "v$V" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag >/dev/null 2>&1 || true
-          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --draft --target main --title "Akashtar $V" --notes "Windows: Akashtar-Setup.exe. Mac: Akashtar-mac-arm64.dmg for Apple silicon, Akashtar-mac-x64.dmg for Intel. Install help: https://akashtar.app/install"
+          if ! gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release create "v$V" --repo "$GITHUB_REPOSITORY" --draft --target main --title "Akashtar $V" --notes "Windows: Akashtar-Setup.exe. Mac: Akashtar-mac-arm64.dmg for Apple silicon, Akashtar-mac-x64.dmg for Intel. Install help: https://akashtar.app/install"; fi
   build:
     needs: prepare
     # side by side: each build adds its own files to the release, and the Windows build makes the release public,
     # so a slow Mac runner never holds the Windows installer back
-    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-15-intel] } }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
