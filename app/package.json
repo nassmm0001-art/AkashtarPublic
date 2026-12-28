@@ -1,10 +1,8 @@
 {
   "name": "akashtar",
   "productName": "Akashtar",
-  "version": "1.6.22",
-  "description": "Akashtar: the sky and the chart",
+  "version": "1.6.23",
+  "description": "Akashtar: a 3D sidereal sky and Vedic / KP / Tajika chart instrument",
   "main": "main.js",
-  "author": "Akashtar",
-  "license": "SEE LICENSE IN EULA.txt",
-  "dependencies": { "electron-updater": "^6.8.11" }
+  "license": "SEE LICENSE IN EULA.txt"
 }
