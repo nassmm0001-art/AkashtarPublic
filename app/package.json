@@ -1,7 +1,7 @@
 {
   "name": "akashtar",
   "productName": "Akashtar",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Akashtar: a 3D sidereal sky and Vedic / KP / Tajika chart instrument",
   "main": "main.js",
   "author": "Akashtar",
